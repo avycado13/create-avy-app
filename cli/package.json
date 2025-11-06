@@ -9,10 +9,10 @@
     "directory": "cli"
   },
   "keywords": [
-    "create-t3-app",
+    "create-avy-app",
     "init.tips",
     "next.js",
-    "t3-stack",
+    "avy-stack",
     "tailwind",
     "tRPC",
     "typescript"

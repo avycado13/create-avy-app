@@ -85,10 +85,10 @@ const main = async () => {
   if (!noInstall) {
     await installDependencies({ projectDir });
 
-    if (usePackages.prisma.inUse) {
-      logger.info("Generating Prisma client...");
-      await execa("npx", ["prisma", "generate"], { cwd: projectDir });
-      logger.info("Successfully generated Prisma client!");
+    if (usePackages.drizzle.inUse) {
+      logger.info("Generating Drizzle client...");
+      await execa("npx", ["drizzle-kit", "generate"], { cwd: projectDir });
+      logger.info("Successfully generated Drizzle client!");
     }
 
     await formatProject({

@@ -45,8 +45,6 @@ export const drizzleInstaller: Installer = ({
 
   const schemaBaseName = packages?.betterAuth.inUse
     ? "with-better-auth"
-    : packages?.nextAuth.inUse
-      ? "with-auth"
       : "base";
   const schemaSrc = path.join(
     extrasDir,

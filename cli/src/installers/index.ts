@@ -1,6 +1,4 @@
 import { envVariablesInstaller } from "~/installers/envVars.js";
-import { nextAuthInstaller } from "~/installers/nextAuth.js";
-import { prismaInstaller } from "~/installers/prisma.js";
 import { tailwindInstaller } from "~/installers/tailwind.js";
 import { trpcInstaller } from "~/installers/trpc.js";
 import { type PackageManager } from "~/utils/getUserPkgManager.js";
@@ -13,9 +11,7 @@ import { dynamicEslintInstaller } from "./eslint.js";
 // Turning this into a const allows the list to be iterated over for programmatically creating prompt options
 // Should increase extensibility in the future
 export const availablePackages = [
-  "nextAuth",
   "betterAuth",
-  "prisma",
   "drizzle",
   "tailwind",
   "trpc",
@@ -23,6 +19,7 @@ export const availablePackages = [
   "eslint",
   "biome",
   "dbContainer",
+  // "react-query"
 ] as const;
 export type AvailablePackages = (typeof availablePackages)[number];
 
@@ -59,17 +56,9 @@ export const buildPkgInstallerMap = (
   packages: AvailablePackages[],
   databaseProvider: DatabaseProvider
 ): PkgInstallerMap => ({
-  nextAuth: {
-    inUse: packages.includes("nextAuth"),
-    installer: nextAuthInstaller,
-  },
   betterAuth: {
     inUse: packages.includes("betterAuth"),
     installer: betterAuthInstaller,
-  },
-  prisma: {
-    inUse: packages.includes("prisma"),
-    installer: prismaInstaller,
   },
   drizzle: {
     inUse: packages.includes("drizzle"),
@@ -99,4 +88,5 @@ export const buildPkgInstallerMap = (
     inUse: packages.includes("biome"),
     installer: biomeInstaller,
   },
+  
 });
